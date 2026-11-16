@@ -6,7 +6,7 @@ Scripts for pulling outfield play data (2016-2025) from Baseball Savant and win 
     cd scripts
     python 01_outfielders.py
     python 02_plays.py
-    python 05_tangotable.py <tango_table.html> ../data/win_expectancy.parquet
+    python 05_tangotable.py    # downloads tangotiger.net/we.html
     python 06_gamestate.py
     python 07_winexp.py
     python 08_add_gamestate.py

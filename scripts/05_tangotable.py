@@ -1,9 +1,18 @@
+"""Win expectancy table (Tango) -> data/win_expectancy.parquet.
+
+Downloads https://tangotiger.net/we.html by default; pass a local HTML file
+(and optionally an output path) to parse that instead.
+"""
 import sys
 from html.parser import HTMLParser
 
 import pandas as pd
 
-src, dst = sys.argv[1], sys.argv[2]
+from common import DATA, get
+
+URL = "https://tangotiger.net/we.html"
+src = sys.argv[1] if len(sys.argv) > 1 else None
+dst = sys.argv[2] if len(sys.argv) > 2 else DATA / "win_expectancy.parquet"
 
 
 class TableParser(HTMLParser):
@@ -31,8 +40,11 @@ class TableParser(HTMLParser):
 
 
 p = TableParser()
-with open(src, encoding="latin-1") as f:
-    p.feed(f.read())
+if src:
+    with open(src, encoding="latin-1") as f:
+        p.feed(f.read())
+else:
+    p.feed(get(URL).content.decode("latin-1"))
 
 header = p.rows[0]
 data = [r for r in p.rows if r != header]  # drop repeated header rows
