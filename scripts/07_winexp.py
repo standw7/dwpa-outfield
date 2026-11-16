@@ -67,7 +67,7 @@ if __name__ == "__main__":
         winprob = winprob[~missing]
 
     backup = RAW / "winprob_api.parquet"
-    if not backup.exists():
+    if not backup.exists() and (DATA / "winprob.parquet").exists():
         shutil.copy(DATA / "winprob.parquet", backup)
         print(f"old API-based file backed up to {backup}")
     winprob.to_parquet(DATA / "winprob.parquet", index=False)
