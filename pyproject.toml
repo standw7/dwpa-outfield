@@ -2,4 +2,12 @@
 name = "dwpa-outfield"
 version = "0.1.0"
 requires-python = ">=3.10"
-dependencies = ["pandas", "pyarrow", "requests", "tqdm"]
+dependencies = [
+    "ipykernel>=7.3.0",
+    "matplotlib>=3.10.9",
+    "pandas",
+    "pyarrow",
+    "requests",
+    "scikit-learn>=1.7.2",
+    "tqdm",
+]

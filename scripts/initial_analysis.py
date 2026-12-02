@@ -27,7 +27,7 @@ def calculate(events):
     """
     effort = events.distance_ft / events.opp_time_s
     x = np.where(events.caught == 1, 1 - events.catch_prob, events.catch_prob) * effort
-    fielding_wpa = np.where(events.half_inning == "top", 1, -1) * events.home_wp_added / 100
+    fielding_wpa = np.where(events["Top/Bot"] == "Top", 1, -1) * events.home_wp_added / 100
     return pd.DataFrame({"play_id": events.play_id, "dwpa": fielding_wpa * x})
 
 
